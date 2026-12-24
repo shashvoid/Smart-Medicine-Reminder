@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} — MediTrack{% endblock %}
+{% block content %}
+<div class="form-card">
+  <a class="back-link" href="{% url 'medicine_list' %}">← Back to medicines</a>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Enter the schedule exactly as directed by your healthcare professional.</p>
+  <form method="post">{% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-error">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="form-grid">
+    {% for field in form %}
+      <div class="field {% if field.name == 'instructions' %}span-2{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+        {% if field.help_text %}<small class="help">{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<small class="form-error">{{ error }}</small>{% endfor %}
+      </div>
+    {% endfor %}
+    </div>
+    <div class="form-actions"><button class="btn" type="submit">Save medicine</button><a class="btn btn-light" href="{% url 'medicine_list' %}">Cancel</a></div>
+  </form>
+  <p class="small-note">Time format: 24-hour HH:MM, separated by commas (example: 08:00,14:00,20:00). Expiry and end dates are optional.</p>
+</div>
+{% endblock %}

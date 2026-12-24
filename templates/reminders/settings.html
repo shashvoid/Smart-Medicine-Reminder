@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Reminder settings — MediTrack{% endblock %}
+{% block content %}
+<div class="form-card">
+  <span class="eyebrow">NOTIFICATION PREFERENCES</span><h1>Reminder settings</h1>
+  <p class="muted">Configure SMS and WhatsApp reminders. SMS requires a Twilio SMS-capable sender and account credentials. Keep notifications enabled only for a phone number you control and have consented to receive reminders.</p>
+  <form method="post">{% csrf_token %}
+    {% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small class="help">{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="form-error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+    <button class="btn" type="submit">Save settings</button>
+  </form>
+  <div class="info-note" style="margin-top:22px"><strong>How SMS reminders work</strong><p>Set TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, and TWILIO_SMS_FROM in your terminal. Then schedule the send_sms_reminders command to run every minute. For Indian numbers, delivery depends on Twilio route availability and applicable DLT/sender/template requirements. Keep this page open only for editing settings; scheduled SMS is sent by the command.</p><hr><strong>WhatsApp reminders</strong><p>WhatsApp reminders continue to use the existing WhatsApp fields and sender configuration.</p></div>
+</div>
+{% endblock %}

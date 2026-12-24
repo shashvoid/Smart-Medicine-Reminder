@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — MediTrack{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><span class="eyebrow">{{ today|date:"l, d F Y" }}</span><h1>Your dashboard</h1><p class="muted">A quick view of your medicine routine.</p></div>
+  <a class="btn" href="{% url 'medicine_create' %}">＋ Add medicine</a>
+</div>
+<div class="stats-grid">
+  <div class="stat-card"><span>Total medicines</span><strong>{{ medicine_count }}</strong><small>Saved in your account</small></div>
+  <div class="stat-card"><span>Active today</span><strong>{{ active_count }}</strong><small>Within start/end dates</small></div>
+  <div class="stat-card"><span>Doses marked taken</span><strong>{{ taken_today }}</strong><small>For today</small></div>
+</div>
+<div class="section-heading"><h2>Today's schedule</h2><button class="btn btn-light btn-small" id="enable-notifications" type="button">Enable browser alerts</button></div>
+<p class="muted small-note">Browser alerts require permission and this dashboard must remain open. For reliable reminders when the browser is closed, a server notification service would need to be configured.</p>
+<div class="panel">
+  {% if schedule %}
+    {% for row in schedule %}
+    <div class="schedule-row">
+      <div class="time-badge">{{ row.time }}</div>
+      <div class="schedule-info"><strong>{{ row.medicine.name }}</strong><span>{{ row.medicine.dosage }}</span>{% if row.medicine.instructions %}<small>{{ row.medicine.instructions }}</small>{% endif %}</div>
+      <div class="schedule-actions">
+        {% if row.log %}
+          <span class="status status-{{ row.log.status }}">{{ row.log.get_status_display }}</span>
+        {% else %}
+          <form method="post" action="{% url 'record_dose' row.medicine.id today|date:'Y-m-d' row.time 'taken' %}">{% csrf_token %}<button class="btn btn-small" type="submit">Mark taken</button></form>
+          <form method="post" action="{% url 'record_dose' row.medicine.id today|date:'Y-m-d' row.time 'missed' %}">{% csrf_token %}<button class="btn btn-light btn-small" type="submit">Mark missed</button></form>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty"><span>⏰</span><h3>No doses scheduled today</h3><p>Add a medicine and its reminder times to see your routine here.</p><a class="btn" href="{% url 'medicine_create' %}">Add your first medicine</a></div>
+  {% endif %}
+</div>
+<div class="two-col">
+  <section><div class="section-heading"><h2>Expiry alerts</h2><a href="{% url 'medicine_list' %}">View all</a></div>
+    <div class="panel compact">
+      {% if expired %}<h3 class="danger-text">Expired</h3>{% for med in expired %}<div class="alert-row"><span>{{ med.name }}</span><strong>{{ med.expiry_date|date:"d M Y" }}</strong></div>{% endfor %}{% endif %}
+      {% if expiring_soon %}<h3 class="warning-text">Expires within 30 days</h3>{% for med in expiring_soon %}<div class="alert-row"><span>{{ med.name }}</span><strong>{{ med.expiry_date|date:"d M Y" }}</strong></div>{% endfor %}{% endif %}
+      {% if not expired and not expiring_soon %}<p class="muted">No expiry alerts at the moment.</p>{% endif %}
+    </div>
+  </section>
+  <section><div class="section-heading"><h2>Low stock</h2><a href="{% url 'medicine_list' %}">Manage</a></div>
+    <div class="panel compact">
+      {% if low_stock %}{% for med in low_stock %}<div class="alert-row"><span>{{ med.name }}</span><strong class="{% if med.stock_quantity == 0 %}danger-text{% else %}warning-text{% endif %}">{{ med.stock_quantity }} left</strong></div>{% endfor %}
+      {% else %}<p class="muted">No low-stock medicines.</p>{% endif %}
+    </div>
+  </section>
+</div>
+{{ notification_items|json_script:"notification-data" }}
+{% endblock %}
+{% block scripts %}<script>
+window.mediTrackReminders = JSON.parse(document.getElementById("notification-data").textContent);
+</script>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Dose history — MediTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Dose history</h1><p class="muted">Your latest 200 dose records.</p></div><a class="btn btn-light" href="{% url 'dashboard' %}">Back to dashboard</a></div>
+<div class="panel table-panel">
+{% if logs %}<div class="table-wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Medicine</th><th>Dosage</th><th>Status</th><th>Recorded</th></tr></thead><tbody>
+{% for log in logs %}<tr><td>{{ log.scheduled_date|date:"d M Y" }}</td><td>{{ log.scheduled_time }}</td><td><strong>{{ log.medicine.name }}</strong></td><td>{{ log.medicine.dosage }}</td><td><span class="status status-{{ log.status }}">{{ log.get_status_display }}</span></td><td>{{ log.recorded_at|date:"d M Y, H:i" }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty"><span>📋</span><h3>No dose history yet</h3><p>When you mark a scheduled dose as taken or missed, it will appear here.</p></div>{% endif %}
+</div>
+{% endblock %}

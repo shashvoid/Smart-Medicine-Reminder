@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}MediTrack — Medicine reminders{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Medicine reminders, <em>made simple.</em></h1>
+    <p>Keep medicine schedules, dose history, stock levels and expiry dates organized in one place.</p>
+    <div class="hero-actions"><a class="btn" href="{% url 'register' %}">Get started</a><a class="btn btn-light" href="{% url 'login' %}">Log in</a></div>
+    <p class="small-note">Reminders work while this website is open. Browser notifications require permission.</p>
+  </div>
+  <div class="hero-art">
+    <div class="scene" aria-hidden="true">
+      <div class="scene-grid"></div>
+      <div class="scene-mark scene-mark-top"></div>
+      <div class="scene-mark scene-mark-bottom"></div>
+      <div class="scene-world">
+        <div class="scene-orbit scene-orbit-outer"></div>
+        <div class="scene-orbit scene-orbit-inner"></div>
+        <div class="scene-glow"></div>
+        <div class="scene-capsule"></div>
+        <div class="scene-orbit scene-orbit-live"><i></i></div>
+        <div class="scene-spark scene-spark-top"></div>
+        <div class="scene-spark scene-spark-bottom"></div>
+      </div>
+    </div>
+    <div class="art-card"><span>Today's routine</span><strong>08:00 · Medicine</strong></div>
+  </div>
+</section>
+<section class="feature-grid">
+  <article class="feature"><span>⏰</span><h3>Schedule reminders</h3><p>Add one or more daily reminder times for each medicine.</p></article>
+  <article class="feature"><span>📦</span><h3>Track expiry and stock</h3><p>See expired, soon-to-expire and low-stock medicines.</p></article>
+  <article class="feature"><span>📋</span><h3>Keep a dose history</h3><p>Record doses as taken or missed and review your history.</p></article>
+</section>
+{% endblock %}

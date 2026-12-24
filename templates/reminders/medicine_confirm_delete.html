@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Delete medicine — MediTrack{% endblock %}
+{% block content %}
+<div class="form-card narrow">
+  <h1>Delete medicine?</h1>
+  <p>Delete <strong>{{ medicine.name }}</strong> and its dose history? This cannot be undone.</p>
+  <form method="post">{% csrf_token %}<div class="form-actions"><button class="btn btn-danger" type="submit">Yes, delete</button><a class="btn btn-light" href="{% url 'medicine_list' %}">Cancel</a></div></form>
+</div>
+{% endblock %}

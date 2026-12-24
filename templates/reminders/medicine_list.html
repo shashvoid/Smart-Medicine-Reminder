@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}My medicines — MediTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>My medicines</h1><p class="muted">Manage schedules, expiry dates and stock levels.</p></div><a class="btn" href="{% url 'medicine_create' %}">＋ Add medicine</a></div>
+<div class="panel table-panel">
+{% if medicines %}
+<div class="table-wrap"><table><thead><tr><th>Medicine</th><th>Schedule</th><th>Expiry</th><th>Stock</th><th>Actions</th></tr></thead><tbody>
+{% for med in medicines %}<tr>
+<td><strong>{{ med.name }}</strong><small class="table-sub">{{ med.dosage }}</small></td>
+<td>{{ med.reminder_times }}<small class="table-sub">{{ med.start_date|date:"d M Y" }}{% if med.end_date %} – {{ med.end_date|date:"d M Y" }}{% endif %}</small></td>
+<td>{% if med.expiry_date %}{{ med.expiry_date|date:"d M Y" }}{% if med.expiry_date < today %}<small class="table-sub danger-text">Expired</small>{% endif %}{% else %}<span class="muted">Not set</span>{% endif %}</td>
+<td><span class="{% if med.stock_is_low %}warning-text{% endif %}">{{ med.stock_quantity }}</span>{% if med.stock_is_low %}<small class="table-sub warning-text">Low stock</small>{% endif %}</td>
+<td><div class="action-links"><a href="{% url 'medicine_edit' med.id %}">Edit</a><a class="danger-link" href="{% url 'medicine_delete' med.id %}">Delete</a></div></td>
+</tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty"><span>💊</span><h3>No medicines added</h3><p>Add your first medicine to start tracking reminders.</p><a class="btn" href="{% url 'medicine_create' %}">Add medicine</a></div>{% endif %}
+</div>
+{% endblock %}
