@@ -55,6 +55,16 @@ A student mini-project built with Django and SQLite. Features include accounts, 
 
 10. Create an account, then choose **Add medicine**.
 
+## Deploy a demo on Render
+
+1. Commit and push the deployment files, including `render.yaml`, to GitHub. Keep your local `.env` and `db.sqlite3` private.
+2. In the [Render Dashboard](https://dashboard.render.com/), choose **New → Blueprint**, connect the repository and branch, and choose **Deploy Blueprint**.
+3. Once the `meditrack` service is live, open its HTTPS URL from another device and register a demo account. Render creates a fresh PostgreSQL database, so local accounts and medicines need to be recreated for the demo.
+
+The Blueprint uses free plans. The web app sleeps after 15 minutes of inactivity and the free database expires after 30 days. See [Render's free plan limits](https://render.com/docs/free).
+
+To send reminders from Render, create a [Render cron job](https://render.com/docs/cronjobs) with schedule `* * * * *` and build command `pip install -r requirements.txt`. Use `python manage.py send_whatsapp_reminders` or `python manage.py send_sms_reminders` as the command. For both channels in one job, run the commands sequentially with `&&`. Set the same `DATABASE_URL` and `DJANGO_SECRET_KEY` as the web service and add the relevant Twilio values to the cron job's environment. Render charges at least $1 per month for a cron job. WhatsApp sandbox and Twilio trial messaging restrictions still apply.
+
 ## Example medicine
 - Name: Vitamin D (example only)
 - Dosage: Follow label / clinician instructions
