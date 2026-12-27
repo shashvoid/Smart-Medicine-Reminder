@@ -23,6 +23,7 @@ def register(request):
         form = RegisterForm(request.POST)
         if form.is_valid():
             user = form.save()
+            request.meditrack_registration = True
             login(request, user)
             messages.success(request, "Your account was created.")
             return redirect("dashboard")

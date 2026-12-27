@@ -77,3 +77,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "dashboard"
 LOGOUT_REDIRECT_URL = "login"
+
+RESEND_API_KEY = os.getenv("RESEND_API_KEY", "").strip()
+AUTH_ALERT_EMAIL_TO = os.getenv("AUTH_ALERT_EMAIL_TO", "").strip()
+AUTH_ALERT_EMAIL_FROM = os.getenv("AUTH_ALERT_EMAIL_FROM", "MediTrack <onboarding@resend.dev>").strip()

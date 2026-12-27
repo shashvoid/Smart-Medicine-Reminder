@@ -65,6 +65,12 @@ The Blueprint uses free plans. The web app sleeps after 15 minutes of inactivity
 
 To send reminders from Render, create a [Render cron job](https://render.com/docs/cronjobs) with schedule `* * * * *` and build command `pip install -r requirements.txt`. Use `python manage.py send_whatsapp_reminders` or `python manage.py send_sms_reminders` as the command. For both channels in one job, run the commands sequentially with `&&`. Set the same `DATABASE_URL` and `DJANGO_SECRET_KEY` as the web service and add the relevant Twilio values to the cron job's environment. Render charges at least $1 per month for a cron job. WhatsApp sandbox and Twilio trial messaging restrictions still apply.
 
+### Owner email alerts
+
+In the Render web service's **Environment** tab, set `RESEND_API_KEY` to a private Resend key with **Sending access** and `AUTH_ALERT_EMAIL_TO` to your email address. The default sender, `onboarding@resend.dev`, can send only to the email address on your Resend account. To use a different recipient, verify a sending domain in Resend and set `AUTH_ALERT_EMAIL_FROM` to a sender on that domain. [Resend sending restrictions](https://resend.com/docs/api-reference/errors#validation-error-2)
+
+MediTrack emails the configured owner the username, event, and local time for each successful login or new registration. A registration sends one alert even though it also signs the user in. Delivery errors are logged on the server and users can still sign in. For a local test, add the same settings to your private `.env`.
+
 ## Example medicine
 - Name: Vitamin D (example only)
 - Dosage: Follow label / clinician instructions
