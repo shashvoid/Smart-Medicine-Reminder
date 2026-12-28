@@ -10,8 +10,8 @@
   <div class="stat-card"><span>Active today</span><strong>{{ active_count }}</strong><small>Within start/end dates</small></div>
   <div class="stat-card"><span>Doses marked taken</span><strong>{{ taken_today }}</strong><small>For today</small></div>
 </div>
-<div class="section-heading"><h2>Today's schedule</h2><button class="btn btn-light btn-small" id="enable-notifications" type="button">Enable browser alerts</button></div>
-<p class="muted small-note">Browser alerts require permission and this dashboard must remain open. For reliable reminders when the browser is closed, a server notification service would need to be configured.</p>
+<div class="section-heading"><h2>Today's schedule</h2><button class="btn btn-light btn-small" id="enable-notifications" type="button" data-worker-url="{% url 'reminder_worker' %}">Enable browser alerts</button></div>
+<p class="muted small-note">Allow notifications and keep this dashboard open to receive browser alerts. Schedule times are shown in India time (IST).</p>
 <div class="panel">
   {% if schedule %}
     {% for row in schedule %}
@@ -49,6 +49,3 @@
 </div>
 {{ notification_items|json_script:"notification-data" }}
 {% endblock %}
-{% block scripts %}<script>
-window.mediTrackReminders = JSON.parse(document.getElementById("notification-data").textContent);
-</script>{% endblock %}

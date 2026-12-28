@@ -1,4 +1,4 @@
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta
 
 from django.contrib import messages
 from django.contrib.auth import login
@@ -53,8 +53,9 @@ def profile_settings(request):
 
 @login_required
 def dashboard(request):
-    today = timezone.localdate()
-    now_time = timezone.localtime().strftime("%H:%M")
+    now = timezone.localtime()
+    today = now.date()
+    now_time = now.strftime("%H:%M")
     medicines = Medicine.objects.filter(user=request.user)
     active = [m for m in medicines if m.is_active_on(today)]
     schedule = []
@@ -77,7 +78,13 @@ def dashboard(request):
         "active_count": len(active), "taken_today": taken_today,
         "expiring_soon": expiring_soon, "expired": expired, "low_stock": low_stock,
         "notification_items": [
-            {"name": row["medicine"].name, "time": row["time"], "dosage": row["medicine"].dosage}
+            {
+                "id": row["medicine"].pk,
+                "name": row["medicine"].name,
+                "time": row["time"],
+                "dosage": row["medicine"].dosage,
+                "dueAt": int(datetime.combine(today, time.fromisoformat(row["time"]), now.tzinfo).timestamp() * 1000),
+            }
             for row in schedule if row["log"] is None
         ],
     }
